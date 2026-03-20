@@ -1,0 +1,37 @@
+{
+  "wan_circuits": [
+    {
+      "name": "AT&T",
+      "wan_ip": "12.226.109.226",
+      "icmp_targets": [
+        "1.1.1.1",
+        "8.8.8.8"
+      ],
+      "http_targets": [
+        "https://1.1.1.1",
+        "https://8.8.8.8"
+      ]
+    },
+    {
+      "name": "Comcast",
+      "wan_ip": "152.193.153.226",
+      "icmp_targets": [
+        "1.1.1.1",
+        "8.8.8.8"
+      ],
+      "http_targets": [
+        "https://1.1.1.1",
+        "https://8.8.8.8"
+      ]
+    }
+  ],
+  "probe_interval_seconds": 5,
+  "http_timeout_seconds": 2.5,
+  "alert_email": {
+    "user": [
+      "rudi@jonasproductions.com"
+    ],
+    "password": "<your-email-password>",
+    "to": "rudi@jonasproductions.com"
+  }
+}

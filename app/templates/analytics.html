@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WAN Monitor Analytics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/static/wallboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="main-nav ios-nav">
+        <span class="nav-title">JONAS PRODUCTIONS NETWORK MONITOR</span>
+        <div class="nav-links">
+            <a href="/dashboard" class="nav-link">Status</a>
+            <a href="/audit" class="nav-link">Logs</a>
+            <a href="/analytics" class="nav-link active">Analytics</a>
+            <a href="/incident-history" class="nav-link">Incident History</a>
+            <a href="/settings" class="nav-link">Settings</a>
+            <a href="/system-health" class="nav-link">System Health</a>
+            <a href="/notifications" class="nav-link">Notifications</a>
+            <a href="/manual-test" class="nav-link">Manual Test</a>
+            <a href="/help" class="nav-link">Help</a>
+            <a href="/users" class="nav-link">Users</a>
+        </div>
+    </nav>
+    <div class="header ios-header">
+        <h1 style="margin-top:32px;">Analytics & Trends</h1>
+    </div>
+    <div style="max-width:900px;margin:32px auto;padding:32px 24px;background:#fff;border-radius:24px;box-shadow:0 4px 24px #0002;">
+        <h2 style="font-weight:600;">Uptime/Downtime Trends</h2>
+        <div style="height:320px;">
+            <canvas id="uptimeChart" width="800" height="320"></canvas>
+        </div>
+        <script>
+        // Chart.js rendering
+        const chartData = {{ chart_data | tojson }};
+        const ctx = document.getElementById('uptimeChart').getContext('2d');
+        const labels = chartData.map(d => d.circuit);
+        const upCounts = chartData.map(d => d.up);
+        const degradedCounts = chartData.map(d => d.degraded);
+        const downCounts = chartData.map(d => d.down);
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'UP',
+                        data: upCounts,
+                        backgroundColor: 'rgba(60, 180, 75, 0.7)'
+                    },
+                    {
+                        label: 'DEGRADED',
+                        data: degradedCounts,
+                        backgroundColor: 'rgba(255, 225, 25, 0.7)'
+                    },
+                    {
+                        label: 'DOWN',
+                        data: downCounts,
+                        backgroundColor: 'rgba(230, 25, 75, 0.7)'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'top' },
+                    title: { display: true, text: 'WAN Circuit Uptime/Downtime Events' }
+                },
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+        </script>
+    </div>
+</body>
+</html>

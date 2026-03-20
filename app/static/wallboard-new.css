@@ -1,0 +1,258 @@
+#att-status.status-up { background: #2ecc40 !important; color: #fff !important; }
+#att-status.status-down { background: #ff4136 !important; color: #fff !important; }
+#comcast-status.status-up { background: #2ecc40 !important; color: #fff !important; }
+#comcast-status.status-down { background: #ff4136 !important; color: #fff !important; }
+.att-status.status-up, .comcast-status.status-up {
+	background: #2ecc40 !important;
+	color: #fff !important;
+}
+.att-status.status-down, .comcast-status.status-down {
+	background: #ff4136 !important;
+	color: #fff !important;
+}
+body {
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+	background: linear-gradient(135deg, #f6f7fa 0%, #e9ecef 100%);
+	color: #222;
+	margin: 0;
+}
+/* iOS Nav Bar */
+.ios-nav {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 24px;
+	height: 64px;
+	background: rgba(255,255,255,0.85);
+	backdrop-filter: blur(12px);
+	box-shadow: 0 2px 12px #0001;
+	border-bottom: 1px solid #e0e0e0;
+}
+.nav-title {
+	font-size: 1.5em;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+.nav-links {
+	display: flex;
+	gap: 18px;
+}
+.ios-toggle {
+	background: #f1f3f6;
+	border: none;
+	border-radius: 16px;
+	padding: 8px 18px;
+	font-size: 1em;
+	color: #222;
+	box-shadow: 0 1px 4px #0001;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+.ios-toggle:hover {
+	background: #e0e3e8;
+}
+/* iOS Cards */
+.ios-cards {
+	margin-top: 32px;
+}
+.ios-card {
+	background: #fff;
+	border-radius: 28px;
+	box-shadow: 0 4px 24px #0002;
+	border: 1px solid #e0e0e0;
+	padding: 36px 32px 28px 32px;
+	min-width: 220px;
+	min-height: 180px;
+	margin: 0 18px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	transition: box-shadow 0.2s;
+}
+.ios-card:hover {
+	box-shadow: 0 8px 32px #0003;
+}
+.ios-label {
+	font-size: 1.1em;
+	color: #888;
+	margin-bottom: 10px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+.ios-status {
+	font-size: 2.5em;
+	font-weight: 900;
+	color: #222;
+	letter-spacing: 0.03em;
+}
+/* iOS Event Banners */
+.ios-events {
+	margin: 32px 0 0 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 18px;
+	justify-content: center;
+}
+.ios-event-banner {
+	background: #fff;
+	color: #222;
+	border-radius: 16px;
+	box-shadow: 0 2px 8px #0001;
+	padding: 10px 22px;
+	font-size: 1.1em;
+	border: 1px solid #e0e0e0;
+	margin-bottom: 0;
+	font-weight: 500;
+	transition: box-shadow 0.2s;
+}
+.ios-event-banner:hover {
+	box-shadow: 0 4px 16px #0002;
+}
+/* iOS Meta & Stale */
+.ios-header .meta {
+	margin-top: 18px;
+	font-size: 1.15em;
+	color: #666;
+	display: flex;
+	gap: 18px;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+.ios-stale {
+	color: #ff9500;
+	font-weight: 700;
+	margin-left: 8px;
+}
+/* Navigation Bar */
+.main-nav {
+	display: flex;
+	gap: 32px;
+	justify-content: center;
+	align-items: center;
+	background: #23272b;
+	padding: 16px 0 8px 0;
+	border-bottom: 1px solid #333;
+}
+.main-nav .nav-link {
+	color: #fff;
+	text-decoration: none;
+	font-size: 1.2em;
+	font-weight: 500;
+	padding: 6px 18px;
+	border-radius: 6px;
+	transition: background 0.2s, color 0.2s;
+}
+.main-nav .nav-link:hover, .main-nav .nav-link.active {
+	background: #3af;
+	color: #181c20;
+}
+@media (max-width: 700px) {
+	.main-cards { flex-direction: column; gap: 16px; }
+	.card { min-width: 0; width: 90vw; font-size: 1.2em; padding: 18px 8px; }
+	.packet-lanes { flex-direction: column; gap: 12px; }
+	.event-strip { flex-direction: column; gap: 8px; font-size: 1em; }
+	.header h1 { font-size: 1.5em; }
+}
+@media print {
+	body { background: #fff !important; color: #000 !important; }
+	.header, .main-cards, .incidents, .events, .external-state { color: #000 !important; background: #fff !important; box-shadow: none !important; }
+	button, .packet-lanes, .event-strip { display: none !important; }
+}
+body {
+	background: linear-gradient(135deg, #181c20 0%, #23272b 100%);
+	color: #fff;
+	font-family: 'Segoe UI', Arial, sans-serif;
+	margin: 0;
+}
+.header { padding: 24px 0 8px 0; text-align: center; }
+.header h1 { font-size: 2.5em; letter-spacing: 0.1em; margin: 0; }
+.header .meta { margin-top: 8px; font-size: 1.2em; color: #aaa; }
+
+.main-cards {
+	display: flex;
+	justify-content: center;
+	gap: 48px;
+	margin: 40px 0 24px 0;
+}
+.card {
+	background: #23272b;
+	border-radius: 20px;
+	padding: 40px 48px;
+	font-size: 2em;
+	min-width: 260px;
+	min-height: 220px;
+	box-shadow: 0 4px 24px #000a;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	position: relative;
+	transition: box-shadow 0.2s;
+}
+.card:hover {
+	box-shadow: 0 8px 32px #000c;
+}
+.card .status {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	font-size: 2.7em;
+	margin-top: 18px;
+	font-weight: 900;
+	letter-spacing: 0.02em;
+}
+.card.att { border: 4px solid #3af; }
+.card.comcast { border: 4px solid #fa3; }
+.card.coverage { border: 4px solid #6f6; }
+.card .label {
+	font-size: 1.1em;
+	color: #b0b8c0;
+	margin-bottom: 8px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+}
+.packet-lanes { display: flex; justify-content: center; gap: 48px; margin-bottom: 32px; }
+.lane { width: 180px; height: 16px; border-radius: 8px; background: #333; position: relative; overflow: hidden; }
+.lane.att.up { background: linear-gradient(90deg, #3af 60%, #fff0 100%); animation: moveAtt 1s linear infinite; }
+.lane.att.down { background: #222; }
+.lane.comcast.up { background: linear-gradient(90deg, #fa3 60%, #fff0 100%); animation: moveComcast 1s linear infinite; }
+.lane.comcast.down { background: #222; }
+@keyframes moveAtt { 0% { background-position: 0 0; } 100% { background-position: 180px 0; } }
+@keyframes moveComcast { 0% { background-position: 0 0; } 100% { background-position: 180px 0; } }
+.event-strip {
+	display: flex;
+	justify-content: center;
+	gap: 24px;
+	font-size: 1.3em;
+	margin-bottom: 24px;
+}
+.event {
+	background: #23272b;
+	border-radius: 10px;
+	padding: 10px 20px;
+	color: #fff;
+	box-shadow: 0 2px 8px #0008;
+}
+.incidents, .events { margin: 24px auto; max-width: 900px; }
+.incidents h2, .events h2 { color: #6f6; margin-bottom: 8px; }
+body {
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+	background: linear-gradient(135deg, #f6f7fa 0%, #e9ecef 100%);
+	color: #222;
+	margin: 0;
+}
+/* ...existing CSS... */
+.att-status.status-up, .comcast-status.status-up {
+    background: #2ecc40 !important;
+    color: #fff !important;
+}
+.att-status.status-down, .comcast-status.status-down {
+    background: #ff4136 !important;
+    color: #fff !important;
+}

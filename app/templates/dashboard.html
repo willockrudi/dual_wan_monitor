@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status</title>
+    <link rel="stylesheet" href="/static/wallboard.css">
+</head>
+<body>
+    <nav class="ios-nav">
+        <span class="nav-title">Status Page</span>
+        <div class="nav-links">
+            <a href="/dashboard" class="nav-link active">Status</a>
+            <a href="/audit" class="nav-link">Logs</a>
+            <a href="/settings" class="nav-link">Settings</a>
+        </div>
+    </nav>
+    <main class="ios-cards" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;">
+        <div style="display:flex;gap:48px;">
+            <div class="ios-card" style="min-width:200px;text-align:center;">
+                <h2>ATT</h2>
+                <div class="att-status status-{{ 'up' if state and state.att_status == 'up' else 'down' }}" style="font-size:2.5em;font-weight:bold;padding:24px 0;border-radius:18px;">
+                    {% if state %}{{ state.att_status|upper }}{% else %}N/A{% endif %}
+                </div>
+            </div>
+            <div class="ios-card" style="min-width:200px;text-align:center;">
+                <h2>Comcast</h2>
+                <div class="comcast-status status-{{ 'up' if state and state.comcast_status == 'up' else 'down' }}" style="font-size:2.5em;font-weight:bold;padding:24px 0;border-radius:18px;">
+                    {% if state %}{{ state.comcast_status|upper }}{% else %}N/A{% endif %}
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
+    </div>
+</body>
+</html>

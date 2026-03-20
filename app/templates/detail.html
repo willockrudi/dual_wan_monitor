@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WAN Monitor Detail</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link id="theme-style" rel="stylesheet" href="/static/wallboard.css">
+    <script>
+    function toggleTheme() {
+        const style = document.getElementById('theme-style');
+        if (style.getAttribute('href').includes('wallboard.css')) {
+            style.setAttribute('href', '/static/wallboard-light.css');
+            localStorage.setItem('theme', 'light');
+        } else {
+            style.setAttribute('href', '/static/wallboard.css');
+            localStorage.setItem('theme', 'dark');
+        }
+    }
+    window.onload = function() {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light') {
+            document.getElementById('theme-style').setAttribute('href', '/static/wallboard-light.css');
+        }
+    }
+    </script>
+</head>
+<body>
+    <div class="header">
+        <img src="/static/jonas_logo.png" alt="Company Logo" style="position:absolute;top:18px;left:32px;width:110px;height:auto;z-index:10;background:#fff;border-radius:8px;padding:4px 8px;box-shadow:0 2px 8px #0002;" />
+        <h1 style="margin-left:140px;">WAN Monitor Detail</h1>
+        <button onclick="toggleTheme()" style="position:absolute;top:24px;right:32px;">Toggle Theme</button>
+        <button onclick="window.print()" style="position:absolute;top:24px;right:160px;">Print/PDF</button>
+        <form method="get" action="/detail" style="display: flex; gap: 24px; align-items: center; margin-left:140px;">
+            <div>
+                <label for="archive">Archive:</label>
+                <select name="archive" id="archive" onchange="this.form.submit()">
+                    <option value="">Active</option>
+                    {% for arch in archives %}
+                        <option value="{{ arch }}" {% if arch == active_archive %}selected{% endif %}>{{ arch }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="search">Search:</label>
+                <input type="text" name="search" id="search" value="{{ search|default('') }}" placeholder="Event or incident...">
+                <button type="submit">Go</button>
+            </div>
+        </form>
+    </div>
+    <div class="external-state">
+        <h2>External State</h2>
+        <ul>
+        {% for ext in external_states %}
+            <li>
+                <b>{{ ext['circuit_name'] }}</b> — External: <span style="color:{{ 'lime' if ext['status']=='UP' else 'red' }}">{{ ext['status'] }}</span>
+                <small>(Checked: {{ ext['last_checked'][:19].replace('T',' ') }})</small>
+                {% set local = None %}
+                {% for inc in incidents %}
+                    {% if inc['description'].startswith(ext['circuit_name']) %}
+                        {% set local = inc['description'].split(' ')[-1] %}
+                    {% endif %}
+                {% endfor %}
+                {% if local and local != ext['status'] %}
+                    <span style="color:orange; font-weight:bold;">[DISAGREEMENT: Local={{ local }}, External={{ ext['status'] }}]</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+        </ul>
+    </div>
+    <div class="incidents">
+        <h2>Incidents</h2>
+        <ul>
+        {% for inc in incidents %}
+            <li>{{ inc['opened'] }} - {{ inc['description'] }}</li>
+        {% endfor %}
+        </ul>
+    </div>
+    <div class="events">
+        <h2>Events</h2>
+        <ul>
+        {% for event in events %}
+            <li>{{ event['timestamp'] }} - {{ event['description'] }}</li>
+        {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

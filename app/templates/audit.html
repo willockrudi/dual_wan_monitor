@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audit Log</title>
+    <!-- Removed duplicate navbar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/static/wallboard.css">
+    <style>
+    .ios-log-search {
+        width: 100%;
+        max-width: 420px;
+        margin: 24px auto 18px auto;
+        display: flex;
+        justify-content: center;
+    }
+    .ios-log-search input {
+        width: 100%;
+        padding: 12px 18px;
+        border-radius: 16px;
+        border: 1px solid #e0e0e0;
+        font-size: 1.1em;
+        background: #f6f7fa;
+        box-shadow: 0 2px 8px #0001;
+        outline: none;
+        transition: border 0.2s;
+    }
+    .ios-log-search input:focus {
+        border: 1.5px solid #3af;
+    }
+    .ios-log-table {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 4px 24px #0002;
+        border: 1px solid #e0e0e0;
+        overflow: hidden;
+    }
+    .ios-log-table table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .ios-log-table th, .ios-log-table td {
+        padding: 14px 12px;
+        text-align: left;
+        font-size: 1.05em;
+    }
+    .ios-log-table th {
+        background: #f6f7fa;
+        color: #888;
+        font-weight: 700;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    .ios-log-table tr:not(:last-child) td {
+        border-bottom: 1px solid #f0f0f0;
+    }
+    @media (max-width: 700px) {
+        .ios-log-table th, .ios-log-table td { font-size: 0.95em; padding: 10px 6px; }
+        .ios-log-search input { font-size: 1em; }
+    }
+    </style>
+</head>
+<body>
+    <nav class="ios-nav">
+        <span class="nav-title">Status Page</span>
+        <div class="nav-links">
+            <a href="/dashboard" class="nav-link">Status</a>
+            <a href="/audit" class="nav-link active">Logs</a>
+            <a href="/settings" class="nav-link">Settings</a>
+        </div>
+    </nav>
+    <div class="header ios-header">
+        <h1 style="margin-top:32px;">Audit Log</h1>
+    </div>
+    <div class="ios-log-search">
+        <input type="text" id="logSearch" placeholder="Search logs..." onkeyup="filterLogs()" autocomplete="off" />
+    </div>
+    <div class="ios-log-table">
+        <table id="logsTable">
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>User</th>
+                    <th>Action</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for log in logs %}
+                <tr>
+                    <td>{{ log['timestamp'] }}</td>
+                    <td>{{ log['username'] }}</td>
+                    <td>{{ log['action'] }}</td>
+                    <td>{{ log['details'] }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <script>
+    function filterLogs() {
+        var input = document.getElementById('logSearch');
+        var filter = input.value.toLowerCase();
+        var table = document.getElementById('logsTable');
+        var trs = table.getElementsByTagName('tr');
+        for (var i = 1; i < trs.length; i++) {
+            var tds = trs[i].getElementsByTagName('td');
+            var show = false;
+            for (var j = 0; j < tds.length; j++) {
+                if (tds[j].textContent.toLowerCase().indexOf(filter) > -1) {
+                    show = true;
+                    break;
+                }
+            }
+            trs[i].style.display = show ? '' : 'none';
+        }
+    }
+    </script>
+</body>
+</html>

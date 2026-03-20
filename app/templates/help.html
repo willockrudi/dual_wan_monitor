@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation / Help</title>
+    <link rel="stylesheet" href="/static/wallboard.css" id="theme-style">
+    <link rel="stylesheet" href="/static/wallboard-light.css" id="light-theme-style" disabled>
+    <script>
+      function toggleTheme() {
+        const dark = document.getElementById('theme-style');
+        const light = document.getElementById('light-theme-style');
+        if (light.disabled) {
+          light.disabled = false;
+          dark.disabled = true;
+        } else {
+          light.disabled = true;
+          dark.disabled = false;
+        }
+      }
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-title">Documentation / Help</div>
+        <div class="navbar-links">
+            <a href="/dashboard" class="nav-link">Dashboard</a>
+            <a href="/analytics" class="nav-link">Analytics</a>
+            <a href="/audit" class="nav-link">Logs</a>
+            <a href="/incident-history" class="nav-link">Incident History</a>
+            <a href="/settings" class="nav-link">Settings</a>
+            <a href="/system-health" class="nav-link">System Health</a>
+            <a href="/notifications" class="nav-link">Notifications</a>
+            <a href="/manual-test" class="nav-link">Manual Test</a>
+            <a href="/help" class="nav-link active">Help</a>
+            <a href="/users" class="nav-link">Users</a>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+    </nav>
+    <main class="container">
+        <section class="ios-card">
+            <h2>Documentation / Help</h2>
+            <div class="help-section">
+              <h3>Quick Start & Operator Notes</h3>
+              <pre style="white-space:pre-wrap;background:#f8f8f8;padding:12px 16px;border-radius:12px;max-height:320px;overflow:auto;">{{ readme }}</pre>
+              <h3>Developer Handoff</h3>
+              <pre style="white-space:pre-wrap;background:#f8f8f8;padding:12px 16px;border-radius:12px;max-height:320px;overflow:auto;">{{ handoff }}</pre>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

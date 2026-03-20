@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Health</title>
+    <link rel="stylesheet" href="/static/wallboard.css" id="theme-style">
+    <link rel="stylesheet" href="/static/wallboard-light.css" id="light-theme-style" disabled>
+    <script>
+      function toggleTheme() {
+        const dark = document.getElementById('theme-style');
+        const light = document.getElementById('light-theme-style');
+        if (light.disabled) {
+          light.disabled = false;
+          dark.disabled = true;
+        } else {
+          light.disabled = true;
+          dark.disabled = false;
+        }
+      }
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-title">System Health</div>
+        <div class="navbar-links">
+            <a href="/dashboard" class="nav-link">Dashboard</a>
+            <a href="/analytics" class="nav-link">Analytics</a>
+            <a href="/audit" class="nav-link">Logs</a>
+            <a href="/incident-history" class="nav-link">Incident History</a>
+            <a href="/settings" class="nav-link">Settings</a>
+            <a href="/system-health" class="nav-link active">System Health</a>
+            <a href="/notifications" class="nav-link">Notifications</a>
+            <a href="/manual-test" class="nav-link">Manual Test</a>
+            <a href="/help" class="nav-link">Help</a>
+            <a href="/users" class="nav-link">Users</a>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+    </nav>
+    <main class="container">
+        <section class="ios-card">
+            <h2>System Health</h2>
+            <div class="system-health-section">
+              {% if state %}
+              <table class="system-health-table" style="width:100%;margin-top:16px;">
+                <tr><th>AT&amp;T Status</th><td>{{ state.att_status }}</td></tr>
+                <tr><th>Comcast Status</th><td>{{ state.comcast_status }}</td></tr>
+                <tr><th>WAN Coverage</th><td>{{ state.wan_coverage }}</td></tr>
+                <tr><th>Last Update</th><td>{{ state.last_update }}</td></tr>
+              </table>
+              {% else %}
+              <p style="color:#aaa;">No system health data available.</p>
+              {% endif %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>

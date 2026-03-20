@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status</title>
+    <link rel="stylesheet" href="/static/wallboard.css">
+</head>
+<body>
+    <nav class="ios-nav">
+        <span class="nav-title">Status Page</span>
+        <div class="nav-links">
+            <a href="/wallboard" class="nav-link active">Status</a>
+            <a href="/audit" class="nav-link">Logs</a>
+            <a href="/settings" class="nav-link">Settings</a>
+        </div>
+    </nav>
+    <main class="ios-cards" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;">
+        <div style="display:flex;gap:48px;">
+            <div class="ios-card" style="min-width:200px;text-align:center;">
+                <h2>ATT</h2>
+                <div class="att-status status-{{ 'up' if state and state.att_status == 'up' else 'down' }}" style="font-size:2.5em;font-weight:bold;padding:24px 0;border-radius:18px;">
+                    {% if state %}{{ state.att_status|upper }}{% else %}N/A{% endif %}
+                </div>
+            </div>
+            <div class="ios-card" style="min-width:200px;text-align:center;">
+                <h2>Comcast</h2>
+                <div class="comcast-status status-{{ 'up' if state and state.comcast_status == 'up' else 'down' }}" style="font-size:2.5em;font-weight:bold;padding:24px 0;border-radius:18px;">
+                    {% if state %}{{ state.comcast_status|upper }}{% else %}N/A{% endif %}
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
+            <span class="status ios-status">{{ state['att_status'] if state else 'N/A' }}</span>
+        </div>
+        <div class="card comcast ios-card">
+            <div class="ios-label">COMCAST</div>
+            <span class="status ios-status">{{ state['comcast_status'] if state else 'N/A' }}</span>
+        </div>
+        <div class="card coverage ios-card">
+            <div class="ios-label">WAN COVERAGE</div>
+            <span class="status ios-status">{{ state['wan_coverage'] if state else 'N/A' }}</span>
+        </div>
+    </div>
+    <div class="packet-lanes ios-lanes">
+        <div class="lane att {{ 'up' if state and state['att_status']=='UP' else 'down' }}"></div>
+        <div class="lane comcast {{ 'up' if state and state['comcast_status']=='UP' else 'down' }}"></div>
+    </div>
+    <!-- Event strip removed for cleaner look -->
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <link rel="stylesheet" href="/static/wallboard.css" id="theme-style">
+    <link rel="stylesheet" href="/static/wallboard-light.css" id="light-theme-style" disabled>
+    <script>
+      function toggleTheme() {
+        const dark = document.getElementById('theme-style');
+        const light = document.getElementById('light-theme-style');
+        if (light.disabled) {
+          light.disabled = false;
+          dark.disabled = true;
+        } else {
+          light.disabled = true;
+          dark.disabled = false;
+        }
+      }
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-title">Settings</div>
+        <div class="navbar-links">
+          <a href="/dashboard" class="nav-link">Dashboard</a>
+          <a href="/audit" class="nav-link">Logs</a>
+          <a href="/settings" class="nav-link active">Settings</a>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+      </nav>
+      <nav class="ios-nav">
+          <span class="nav-title">Settings</span>
+          <!-- Removed duplicate navbar -->
+        <ul style="list-style:none;padding:0;">
+          {% for email in config['alert_email']['user'] %}
+          <li style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+            <form method="post" action="/settings/edit" style="display:inline;">
+              <input type="hidden" name="old_email" value="{{ email }}">
+              <input type="email" name="new_email" value="{{ email }}" required style="padding:4px 8px;border-radius:6px;border:1px solid #ccc;">
+              <button type="submit" style="margin-left:4px;">Edit</button>
+            </form>
+            <form method="post" action="/settings/delete" style="display:inline;">
+              <input type="hidden" name="email" value="{{ email }}">
+              <button type="submit" style="color:#fff;background:#ff4136;border:none;border-radius:6px;padding:4px 10px;">Delete</button>
+            </form>
+          </li>
+          {% endfor %}
+        </ul>
+        <form method="post" action="/settings/add" style="margin-top:18px;display:flex;gap:8px;">
+          <input type="email" name="new_email" placeholder="Add new email" required style="flex:1;padding:6px 10px;border-radius:6px;border:1px solid #ccc;">
+          <button type="submit">Add</button>
+        </form>
+      </div>
+                HTTP Timeout (seconds): <input type="number" name="http_timeout_seconds" value="{{ config.http_timeout_seconds }}" min="1" max="30"><br>
+                <br>
+                <button type="submit" disabled style="opacity:0.5;">Save (coming soon)</button>
+              </form>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
